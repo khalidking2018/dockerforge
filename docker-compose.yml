@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  dockerforge:
+    build: .
+    container_name: dockerforge
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      # Mount Docker socket so DockerForge can build/run images
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
